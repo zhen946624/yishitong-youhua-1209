@@ -18,10 +18,18 @@
       display: flex; flex-direction: column; overflow: hidden;
       border-radius: 42px; background: #f7f4ef;
     }
+    .screen { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    .screen[hidden] { display: none; }
     .scroll { flex: 1; min-height: 0; overflow: auto; }
+    .shot { position: relative; }
     .scroll img, .tabbar img, .player img {
       display: block; width: 100%; height: auto;
     }
+    .card-hit, .back-hit {
+      position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer;
+    }
+    .card-hit { left: 4.27%; top: 79.08%; width: 43.97%; height: 16.16%; }
+    .back-hit { left: 0; top: 14.6%; width: 16%; height: 7%; }
     .player { flex: none; background: #f6f6f6; padding: 6px 0 8px; z-index: 2; }
     .tabbar { flex: none; background: #fff; }
   </style>
@@ -30,12 +38,25 @@
   <div class="mall-device-space" id="space">
     <div class="mall-device" id="device">
       <div class="mall-phone">
-        <div class="scroll">
-          <img src="./assets/home-top-scroll@3x.png" width="1194" height="1764" alt="仲圣医事通首页">
-          <img src="./assets/home-feed-scroll@3x.png" width="1194" height="1092" alt="推荐内容">
+        <div class="screen" id="home">
+          <div class="scroll">
+            <div class="shot">
+              <img src="./assets/home-top-scroll@3x.png" width="1194" height="1764" alt="仲圣医事通首页">
+              <button class="card-hit" type="button" id="open-lecture" aria-label="涂华新线下讲座实况"></button>
+            </div>
+            <img src="./assets/home-feed-scroll@3x.png" width="1194" height="1092" alt="推荐内容">
+          </div>
+          <div class="player"><img src="./assets/home-player@3x.png" width="1194" height="201" alt="《柔肝合剂》"></div>
+          <div class="tabbar"><img src="./assets/home-tab@3x.png" width="1194" height="246" alt="首页、视频、资料库、商城、我的"></div>
         </div>
-        <div class="player"><img src="./assets/home-player@3x.png" width="1194" height="201" alt="《柔肝合剂》"></div>
-        <div class="tabbar"><img src="./assets/home-tab@3x.png" width="1194" height="246" alt="首页、视频、资料库、商城、我的"></div>
+        <div class="screen" id="lecture" hidden>
+          <div class="scroll">
+            <div class="shot">
+              <img src="./assets/lecture@3x.png" width="1416" height="3072" alt="26年4月最新经方课程">
+              <button class="back-hit" type="button" id="close-lecture" aria-label="返回"></button>
+            </div>
+          </div>
+        </div>
       </div>
       <img class="mall-device-bezel" src="./assets/mall-iphone-bezel.png" width="1533" height="2904" alt="">
     </div>
@@ -56,6 +77,17 @@
     }
     addEventListener("resize", fit);
     fit();
+    const home = document.getElementById("home");
+    const lecture = document.getElementById("lecture");
+    document.getElementById("open-lecture").addEventListener("click", () => {
+      lecture.hidden = false;
+      home.hidden = true;
+      lecture.querySelector(".scroll").scrollTop = 0;
+    });
+    document.getElementById("close-lecture").addEventListener("click", () => {
+      lecture.hidden = true;
+      home.hidden = false;
+    });
   </script>
 </body>
 </html>
