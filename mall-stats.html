@@ -12,6 +12,40 @@
     .header { flex: none; background: #fff; }
     .header img, .scroll img { display: block; width: 100%; height: auto; }
     .scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; }
+    .shot { position: relative; container-type: inline-size; }
+    .merchant { position: absolute; left: 49.26%; top: 70.15%; width: 8.83%; height: 1.48%; z-index: 3; }
+    .merchant-btn, .merchant-menu button {
+      font-family: Microsoft YaHei, PingFang SC, Arial, sans-serif;
+      font-size: 0.76cqw;
+    }
+    .merchant-btn {
+      width: 100%; height: 100%; display: flex; align-items: center; gap: 4px;
+      padding: 0 0.5cqw 0 0.7cqw; border: 1px solid #dcdfe6; border-radius: 4px;
+      background: #fff; color: #606266; cursor: pointer;
+    }
+    .merchant-btn span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+    .merchant-btn svg { width: 0.7cqw; height: 0.7cqw; flex: none; color: #c0c4cc; }
+    .merchant-menu {
+      position: absolute; left: 0; top: calc(100% + 0.25cqw); min-width: 100%; width: max-content;
+      margin: 0; padding: 0.35cqw 0; list-style: none; background: #fff;
+      border: 1px solid #e4e7ed; border-radius: 4px; box-shadow: 0 2px 12px rgba(0, 0, 0, .1);
+    }
+    .merchant-menu[hidden] { display: none; }
+    .merchant-menu button {
+      display: block; width: 100%; border: 0; background: transparent; color: #606266;
+      padding: 0 1cqw; line-height: 2.4; text-align: left; white-space: nowrap; cursor: pointer;
+    }
+    .merchant-menu button:hover, .merchant-menu button[aria-selected="true"] { background: #f5f7fa; color: #409eff; }
+    .rank-panel {
+      position: absolute; left: 33.2%; top: 74.3%; width: 32.6%; bottom: 1.4%;
+      z-index: 2; background: #fff; padding: 0.5cqw 0.8cqw 0;
+    }
+    .rank-panel[hidden] { display: none; }
+    .rank-panel ol { margin: 0; padding: 0; list-style: none; }
+    .rank-panel li { display: grid; grid-template-columns: 1.5cqw 5.2cqw minmax(0, 1fr) 5.2cqw; align-items: center; gap: 0.4cqw; margin: 0 0 0.7cqw; color: #606266; font-size: 0.72cqw; }
+    .rank-panel .track { height: 0.55cqw; background: #eef3fb; border-radius: 2px; overflow: hidden; }
+    .rank-panel .track i { display: block; height: 100%; background: #409eff; }
+    .rank-panel em { font-style: normal; text-align: right; color: #303133; }
   </style>
 </head>
 <body>
@@ -19,8 +53,69 @@
     <div class="sidebar"><img src="./assets/mall-sidebar.png" width="200" height="948" alt="系统后台"></div>
     <div class="main">
       <div class="header"><img src="./assets/mall-header.png" width="1699" height="86" alt="首页、控制台、商城统计"></div>
-      <div class="scroll"><img src="./assets/mall-content.png" width="1699" height="2288" alt="商城统计"></div>
+      <div class="scroll">
+        <div class="shot">
+          <img src="./assets/mall-content.png" width="1699" height="2288" alt="商城统计">
+          <div class="merchant" id="merchant">
+            <button class="merchant-btn" type="button" id="merchant-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="商品销售排名商家">
+              <span id="merchant-label">全部商家</span>
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 4.2 6 8l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+            <ul class="merchant-menu" id="merchant-menu" role="listbox" hidden></ul>
+          </div>
+          <div class="rank-panel" id="rank-panel" hidden><ol id="rank-list"></ol></div>
+        </div>
+      </div>
     </div>
   </div>
+  <script>
+    const merchants = [
+      ["all", "全部商家"],
+      ["wz", "宛中旗舰店"],
+      ["gk", "仲圣高科旗舰店"],
+      ["wc", "仲圣文创旗舰店"],
+      ["fm", "安徽孚明中药饮片有限公司"]
+    ];
+    const sales = {
+      wz: [["党参", 76400], ["黄芪饮片", 52100], ["麦冬", 31880], ["当归", 18640], ["枸杞", 12480]],
+      gk: [["黄芪饮片", 98200], ["当归", 54600], ["艾灸器具", 32100], ["党参", 21460], ["经典课程", 16880]],
+      wc: [["艾灸器具", 28640], ["经典课程", 18200], ["文创礼盒", 9640], ["艾条", 6280]],
+      fm: [["枸杞", 41200], ["菊花", 28600], ["金银花", 22140], ["麦冬", 16880], ["党参", 12640]]
+    };
+    const menu = document.getElementById("merchant-menu");
+    const button = document.getElementById("merchant-btn");
+    const label = document.getElementById("merchant-label");
+    const panel = document.getElementById("rank-panel");
+    const list = document.getElementById("rank-list");
+    const yuan = (value) => Number(value).toLocaleString("zh-CN") + "元";
+    menu.innerHTML = merchants.map(([id, name]) => `<li role="none"><button type="button" role="option" data-id="${id}" ${id === "all" ? 'aria-selected="true"' : ""}>${name}</button></li>`).join("");
+    function render(id) {
+      const rows = sales[id];
+      panel.hidden = !rows;
+      if (!rows) return;
+      const max = rows[0][1];
+      list.innerHTML = rows.map(([name, value], index) => `<li><span>${index + 1}.</span><span>${name}</span><span class="track"><i style="width:${Math.round(value / max * 100)}%"></i></span><em>${yuan(value)}</em></li>`).join("");
+    }
+    button.addEventListener("click", () => {
+      menu.hidden = !menu.hidden;
+      button.setAttribute("aria-expanded", String(!menu.hidden));
+    });
+    menu.addEventListener("click", (event) => {
+      const option = event.target.closest("button");
+      if (!option) return;
+      menu.querySelectorAll("button").forEach((item) => item.removeAttribute("aria-selected"));
+      option.setAttribute("aria-selected", "true");
+      label.textContent = option.textContent;
+      menu.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      render(option.dataset.id);
+    });
+    document.addEventListener("click", (event) => {
+      if (!document.getElementById("merchant").contains(event.target)) {
+        menu.hidden = true;
+        button.setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
 </body>
 </html>

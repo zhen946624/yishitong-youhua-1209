@@ -86,7 +86,7 @@
     </aside>
     <main class="directory-content" aria-label="原型页面">
       <iframe id="marketing" title="营销页" data-source="./marketing.html?v=18" hidden></iframe>
-      <iframe id="mall-stats" title="商城统计" data-source="./mall-stats.html?v=1" hidden></iframe>
+      <iframe id="mall-stats" title="商城统计" data-source="./mall-stats.html?v=3" hidden></iframe>
     </main>
     <aside class="prototype-notes" id="prototype-notes" aria-label="交互说明">
       <header class="prototype-notes-header">
@@ -105,6 +105,16 @@
               <li>顶部标题右侧有分享图标。点击后从页面底部弹出分享框，可分享到微信、朋友圈。</li>
               <li>点「取消」或遮罩关闭分享框。选择微信或朋友圈后，提示已分享。</li>
               <li>医事通所有营销页都增加分享功能。</li>
+            </ul>
+          </section>
+        </div>
+        <div data-notes="mall-stats" hidden>
+          <p class="prototype-notes-page">医事通后台 · 商城统计</p>
+          <section>
+            <h3>商品销售排名</h3>
+            <ul>
+              <li>标题右侧可下拉选择商家，查看该商家的商品销售排名。</li>
+              <li>默认「全部商家」。</li>
             </ul>
           </section>
         </div>
@@ -127,7 +137,7 @@
         if (active && !frame.getAttribute("src")) frame.src = frame.dataset.source;
       });
       notes.forEach((note) => { note.hidden = note.dataset.notes !== target; });
-      shell.classList.toggle("notes-absent", target === "mall-stats");
+      shell.classList.remove("notes-absent");
       links.forEach((link) => {
         if (link.getAttribute("href") === "#" + target) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
