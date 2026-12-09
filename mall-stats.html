@@ -46,6 +46,32 @@
     .rank-panel .track { height: 0.55cqw; background: #eef3fb; border-radius: 2px; overflow: hidden; }
     .rank-panel .track i { display: block; height: 100%; background: #409eff; }
     .rank-panel em { font-style: normal; text-align: right; color: #303133; }
+    .user-dates, .active-label, .active-value, .active-range {
+      position: absolute; z-index: 3; font-family: Microsoft YaHei, PingFang SC, Arial, sans-serif;
+    }
+    .user-dates { left: 2.71%; top: 36.54%; width: 21.8%; height: 1.66%; display: flex; gap: 0.28cqw; }
+    .user-dates button {
+      flex: 1; border: 1px solid #dcdfe6; border-radius: 4px; background: #fff; color: #606266;
+      font: inherit; font-size: 0.7cqw; cursor: pointer; padding: 0;
+    }
+    .user-dates button.custom { flex: 1.45; }
+    .user-dates button.is-active { border-color: #3b8cff; background: #3b8cff; color: #fff; }
+    .active-label {
+      left: 2.94%; top: 44.72%; width: 9.4%; height: 0.96%; display: flex; align-items: center;
+      background: #eef1f6; color: #909399; font-size: 0.7cqw;
+    }
+    .active-value {
+      left: 2.94%; top: 45.85%; width: 7.2%; height: 1.3%; display: flex; align-items: center;
+      background: #eef1f6; color: #3b8cff; font-size: 1.25cqw; font-weight: 700;
+    }
+    .active-range {
+      left: 12%; top: 38.4%; display: flex; align-items: center; gap: 0.35cqw;
+      padding: 0.35cqw; background: #fff; border: 1px solid #e4e7ed; border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .1); font-size: 0.7cqw; color: #606266;
+    }
+    .active-range[hidden] { display: none; }
+    .active-range input { border: 1px solid #dcdfe6; border-radius: 4px; padding: 0.15cqw 0.3cqw; font: inherit; color: #606266; }
+    .active-range button { border: 0; border-radius: 4px; background: #3b8cff; color: #fff; font: inherit; padding: 0.2cqw 0.55cqw; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -64,6 +90,21 @@
             <ul class="merchant-menu" id="merchant-menu" role="listbox" hidden></ul>
           </div>
           <div class="rank-panel" id="rank-panel" hidden><ol id="rank-list"></ol></div>
+          <div class="user-dates" id="user-dates">
+            <button type="button" data-range="today" class="is-active">今日</button>
+            <button type="button" data-range="week">本周</button>
+            <button type="button" data-range="month">本月</button>
+            <button type="button" data-range="year">本年</button>
+            <button type="button" data-range="custom" class="custom">自定义时间</button>
+          </div>
+          <div class="active-label">日活跃人数</div>
+          <div class="active-value" id="active-value">0</div>
+          <div class="active-range" id="active-range" hidden>
+            <input type="date" id="active-start" aria-label="开始日期">
+            <span>至</span>
+            <input type="date" id="active-end" aria-label="结束日期">
+            <button type="button" id="active-apply">确定</button>
+          </div>
         </div>
       </div>
     </div>
@@ -116,6 +157,49 @@
         button.setAttribute("aria-expanded", "false");
       }
     });
+    const DAILY = 479;
+    const activeValue = document.getElementById("active-value");
+    const activeRange = document.getElementById("active-range");
+    const activeStart = document.getElementById("active-start");
+    const activeEnd = document.getElementById("active-end");
+    const dayStart = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const shiftDay = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+    const dayCount = (start, end) => Math.round((dayStart(end) - dayStart(start)) / 86400000) + 1;
+    const showActive = (start, end) => {
+      const days = dayCount(start, end);
+      activeValue.textContent = (days > 0 ? days * DAILY : 0).toLocaleString("zh-CN");
+    };
+    function bounds(key) {
+      const today = dayStart(new Date());
+      if (key === "today") return [today, today];
+      if (key === "week") {
+        const weekday = today.getDay() || 7;
+        return [shiftDay(today, 1 - weekday), today];
+      }
+      if (key === "month") return [new Date(today.getFullYear(), today.getMonth(), 1), today];
+      if (key === "year") return [new Date(today.getFullYear(), 0, 1), today];
+      return null;
+    }
+    document.getElementById("user-dates").addEventListener("click", (event) => {
+      const choice = event.target.closest("button");
+      if (!choice) return;
+      document.querySelectorAll("#user-dates button").forEach((item) => item.classList.toggle("is-active", item === choice));
+      if (choice.dataset.range === "custom") {
+        activeRange.hidden = false;
+        return;
+      }
+      activeRange.hidden = true;
+      const span = bounds(choice.dataset.range);
+      showActive(span[0], span[1]);
+    });
+    document.getElementById("active-apply").addEventListener("click", () => {
+      if (!activeStart.value || !activeEnd.value) return;
+      const start = new Date(activeStart.value + "T00:00:00");
+      const end = new Date(activeEnd.value + "T00:00:00");
+      showActive(start < end ? start : end, start < end ? end : start);
+      activeRange.hidden = true;
+    });
+    showActive(...bounds("today"));
   </script>
 </body>
 </html>
