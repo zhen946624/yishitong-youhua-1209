@@ -80,6 +80,25 @@
     .active-range[hidden] { display: none; }
     .active-range input { border: 1px solid #dcdfe6; border-radius: 4px; padding: 0.15cqw 0.3cqw; font: inherit; color: #606266; }
     .active-range button { border: 0; border-radius: 4px; background: #3b8cff; color: #fff; font: inherit; padding: 0.2cqw 0.55cqw; cursor: pointer; }
+    .consume {
+      margin: 12px 16px 20px; padding: 16px 18px 8px; background: #fff; border-radius: 4px;
+      font-family: Microsoft YaHei, PingFang SC, Arial, sans-serif; color: #303133;
+    }
+    .consume header { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .consume h2 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+    .consume h2:before { content: ""; width: 3px; height: 16px; border-radius: 2px; background: #3b8cff; }
+    .scope { display: flex; }
+    .scope button {
+      border: 1px solid #dcdfe6; background: #fff; color: #606266; padding: 6px 16px;
+      font: inherit; font-size: 13px; cursor: pointer;
+    }
+    .scope button:first-child { border-radius: 4px 0 0 4px; }
+    .scope button:last-child { border-radius: 0 4px 4px 0; margin-left: -1px; }
+    .scope button.is-active { background: #3b8cff; border-color: #3b8cff; color: #fff; position: relative; }
+    .consume table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .consume th { text-align: left; color: #909399; font-weight: 500; padding: 10px 8px; background: #fafafa; border-bottom: 1px solid #ebeef5; }
+    .consume td { padding: 12px 8px; color: #606266; border-bottom: 1px solid #ebeef5; }
+    .consume .num { text-align: right; }
   </style>
 </head>
 <body>
@@ -114,6 +133,28 @@
             <button type="button" id="active-apply">确定</button>
           </div>
         </div>
+        <section class="consume" id="consume">
+          <header>
+            <h2>用户消费排名</h2>
+            <div class="scope" id="consume-scope">
+              <button type="button" class="is-active" data-scope="year">当年</button>
+              <button type="button" data-scope="all">累计</button>
+            </div>
+          </header>
+          <table>
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>用户</th>
+                <th class="num">消费金额</th>
+                <th class="num">课程</th>
+                <th class="num">饮片</th>
+                <th class="num">其它</th>
+              </tr>
+            </thead>
+            <tbody id="consume-body"></tbody>
+          </table>
+        </section>
       </div>
     </div>
   </div>
@@ -208,6 +249,23 @@
       activeRange.hidden = true;
     });
     showActive(...bounds("today"));
+    const consumeRows = {
+      year: [["张衡", 28640, 12600, 14200, 1840], ["李清照", 21480, 8600, 11240, 1640], ["王叔和", 19820, 15400, 2860, 1560], ["陈实功", 16340, 4200, 10980, 1160], ["孙思邈", 12880, 2100, 9640, 1140]],
+      all: [["张衡", 86420, 28600, 51240, 6580], ["王叔和", 74210, 46800, 21460, 5950], ["李清照", 61880, 22140, 34200, 5540], ["陈实功", 48620, 9800, 34120, 4700], ["孙思邈", 39240, 6400, 28680, 4160]]
+    };
+    const consumeBody = document.getElementById("consume-body");
+    const money = (value) => "￥" + Number(value).toLocaleString("zh-CN");
+    function renderConsume(scope) {
+      const rows = consumeRows[scope].slice().sort((left, right) => right[1] - left[1]);
+      consumeBody.innerHTML = rows.map((row, index) => `<tr><td>${index + 1}</td><td>${row[0]}</td><td class="num">${money(row[1])}</td><td class="num">${money(row[2])}</td><td class="num">${money(row[3])}</td><td class="num">${money(row[4])}</td></tr>`).join("");
+    }
+    document.getElementById("consume-scope").addEventListener("click", (event) => {
+      const choice = event.target.closest("button");
+      if (!choice) return;
+      document.querySelectorAll("#consume-scope button").forEach((item) => item.classList.toggle("is-active", item === choice));
+      renderConsume(choice.dataset.scope);
+    });
+    renderConsume("year");
   </script>
 </body>
 </html>
