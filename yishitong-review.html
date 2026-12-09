@@ -39,15 +39,19 @@
     .prototype-notes-content li::marker { color: #afbed2; }
     .prototype-notes-footnote { margin: 22px 0 0; padding-top: 15px; border-top: 1px solid #edf0f4; color: #9299a5; font-size: 12px; line-height: 1.8; }
     .directory-shell.notes-collapsed { grid-template-columns: 178px minmax(0, 1fr) 44px; }
+    .directory-shell.notes-absent { grid-template-columns: 178px minmax(0, 1fr); }
+    .notes-absent .prototype-notes { display: none; }
     .notes-collapsed .prototype-notes-header { padding: 12px 6px; border-bottom: 0; justify-content: center; }
     .notes-collapsed .prototype-notes-header > div { display: none; }
     .notes-collapsed .prototype-notes-header button { writing-mode: vertical-rl; padding: 10px 6px; letter-spacing: 2px; }
     @media (max-width: 1000px) {
       .directory-shell { grid-template-columns: 178px minmax(0, 1fr) 280px; }
       .directory-shell.notes-collapsed { grid-template-columns: 178px minmax(0, 1fr) 44px; }
+      .directory-shell.notes-absent { grid-template-columns: 178px minmax(0, 1fr); }
     }
     @media (max-width: 700px) {
       .directory-shell, .directory-shell.notes-collapsed { grid-template-columns: minmax(0, 1fr) 44px; grid-template-rows: auto minmax(0, 1fr); }
+      .directory-shell.notes-absent { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
       .directory { grid-column: 1 / -1; max-height: 40dvh; }
       .directory-content { grid-column: 1; }
       .prototype-notes { grid-column: 2; }
@@ -104,16 +108,6 @@
             </ul>
           </section>
         </div>
-        <div data-notes="mall-stats" hidden>
-          <p class="prototype-notes-page">医事通后台 · 商城统计</p>
-          <section>
-            <h3>按截图还原</h3>
-            <ul>
-              <li>按三张商城统计截图还原。左侧菜单和顶部标题固定，中间内容可向下滚动。</li>
-              <li>页面包含订单金额、商家订单数量和金额、用户数量、商家数量、商品数量、资质数量、支付方式占比、商品销售排名、商品浏览统计。</li>
-            </ul>
-          </section>
-        </div>
       </div>
     </aside>
   </div>
@@ -133,6 +127,7 @@
         if (active && !frame.getAttribute("src")) frame.src = frame.dataset.source;
       });
       notes.forEach((note) => { note.hidden = note.dataset.notes !== target; });
+      shell.classList.toggle("notes-absent", target === "mall-stats");
       links.forEach((link) => {
         if (link.getAttribute("href") === "#" + target) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
