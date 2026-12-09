@@ -49,12 +49,20 @@
     .user-dates, .active-label, .active-value, .active-range {
       position: absolute; z-index: 3; font-family: Microsoft YaHei, PingFang SC, Arial, sans-serif;
     }
-    .user-dates { left: 2.71%; top: 36.54%; width: 21.8%; height: 1.66%; display: flex; gap: 0.28cqw; }
-    .user-dates button {
-      flex: 1; border: 1px solid #dcdfe6; border-radius: 4px; background: #fff; color: #606266;
-      font: inherit; font-size: 0.7cqw; cursor: pointer; padding: 0;
+    .user-dates {
+      left: 2.71%; top: 36.36%; width: 20.13%; height: 2.01%;
+      background: #eef1f6;
     }
-    .user-dates button.custom { flex: 1.45; }
+    .user-dates button {
+      position: absolute; top: 15.2%; height: 65.2%;
+      border: 1px solid #dcdfe6; border-radius: 4px; background: #fff; color: #606266;
+      font: inherit; font-size: 0.72cqw; line-height: 1; cursor: pointer; padding: 0; white-space: nowrap;
+    }
+    .user-dates button[data-range="today"] { left: 1.75%; width: 16.67%; }
+    .user-dates button[data-range="week"] { left: 18.71%; width: 15.79%; }
+    .user-dates button[data-range="month"] { left: 35.67%; width: 15.79%; }
+    .user-dates button[data-range="year"] { left: 52.63%; width: 15.79%; }
+    .user-dates button[data-range="custom"] { left: 69.59%; width: 26.32%; }
     .user-dates button.is-active { border-color: #3b8cff; background: #3b8cff; color: #fff; }
     .active-label {
       left: 2.94%; top: 44.72%; width: 9.4%; height: 0.96%; display: flex; align-items: center;
@@ -95,7 +103,7 @@
             <button type="button" data-range="week">本周</button>
             <button type="button" data-range="month">本月</button>
             <button type="button" data-range="year">本年</button>
-            <button type="button" data-range="custom" class="custom">自定义时间</button>
+            <button type="button" data-range="custom">自定义时间</button>
           </div>
           <div class="active-label">日活跃人数</div>
           <div class="active-value" id="active-value">0</div>
