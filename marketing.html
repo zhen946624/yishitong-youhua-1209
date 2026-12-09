@@ -7,14 +7,21 @@
     html, body { margin: 0; height: 100%; background: #f2f2f7; }
     body { display: grid; place-items: center; }
     .mall-device-space { position: relative; }
-    .mall-device { position: absolute; left: 0; top: 0; width: 511px; height: 968px; transform-origin: top left; }
-    .mall-device-bezel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 10; }
+    .mall-device { position: relative; width: 511px; height: 968px; }
+    .mall-device-bezel {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 10;
+    }
     .mall-phone {
-      position: absolute; left: 59px; top: 58px; width: 393px; height: 852px;
-      display: flex; flex-direction: column; overflow: hidden; border-radius: 42px; background: #f7f4ef;
+      position: absolute;
+      left: 11.546%; top: 5.992%; width: 76.908%; height: 88.017%;
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 42px; background: #f7f4ef;
     }
     .scroll { flex: 1; min-height: 0; overflow: auto; }
-    .scroll img, .tabbar img { display: block; width: 100%; height: auto; }
+    .scroll img, .tabbar img {
+      display: block; width: 100%; height: auto;
+    }
     .tabbar { flex: none; background: #fff; }
   </style>
 </head>
@@ -23,22 +30,27 @@
     <div class="mall-device" id="device">
       <div class="mall-phone">
         <div class="scroll">
-          <img src="./assets/home-top.png" alt="仲圣医事通首页">
-          <img src="./assets/home-feed.png" alt="推荐内容">
+          <img src="./assets/home-top@3x.png" width="1194" height="1992" alt="仲圣医事通首页">
+          <img src="./assets/home-feed@3x.png" width="1194" height="1170" alt="推荐内容">
         </div>
-        <div class="tabbar"><img src="./assets/home-tab.png" alt="首页、视频、资料库、商城、我的"></div>
+        <div class="tabbar"><img src="./assets/home-tab@3x.png" width="1194" height="246" alt="首页、视频、资料库、商城、我的"></div>
       </div>
-      <img class="mall-device-bezel" src="./assets/mall-iphone-bezel.png" alt="">
+      <img class="mall-device-bezel" src="./assets/mall-iphone-bezel.png" width="1533" height="2904" alt="">
     </div>
   </div>
   <script>
     const space = document.getElementById("space");
     const device = document.getElementById("device");
     function fit() {
+      const dpr = window.devicePixelRatio || 1;
       const n = Math.min(1, (innerWidth - 16) / 511, (innerHeight - 16) / 968);
-      space.style.width = (511 * n) + "px";
-      space.style.height = (968 * n) + "px";
-      device.style.transform = "scale(" + n + ")";
+      const snap = (css) => Math.max(1, Math.round(css * n * dpr) / dpr);
+      const w = snap(511);
+      const h = snap(968);
+      space.style.width = w + "px";
+      space.style.height = h + "px";
+      device.style.width = w + "px";
+      device.style.height = h + "px";
     }
     addEventListener("resize", fit);
     fit();
