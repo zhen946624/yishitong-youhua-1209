@@ -30,7 +30,7 @@
     .grant-line[hidden], .spend-line[hidden], .spend[hidden] { display: none; }
     .spend {
       left: 0; top: 8.82%; width: 100%; height: 57.9%; box-sizing: border-box;
-      padding: 1.7cqw 2.8cqw 2cqw; background: #fff; z-index: 2; overflow: auto;
+      padding: 1.7cqw 2.8cqw 2cqw; background: #fff; z-index: 2; overflow: visible;
     }
     .block + .block { margin-top: 2.1cqw; }
     .block h3 {
@@ -39,6 +39,14 @@
     }
     .block h3:before { content: ""; width: 0.18cqw; height: 0.94cqw; border-radius: 1px; background: #409eff; }
     .block p { margin: 0; padding-left: 0.68cqw; color: #909399; font-size: 0.76cqw; line-height: 1.8; }
+    .deduct-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0.55cqw; }
+    .example { position: relative; display: inline-flex; }
+    .example button { border: 0; background: none; padding: 0; color: #409eff; font: inherit; font-size: 0.76cqw; line-height: 1.8; cursor: pointer; }
+    .example-pop {
+      display: none; position: absolute; z-index: 8; top: calc(100% + 0.35cqw); right: 0;
+      width: 26cqw; height: auto; background: transparent;
+    }
+    .example:hover .example-pop, .example:focus-within .example-pop { display: block; }
     .form {
       display: grid; grid-template-columns: auto auto 16cqw; align-items: center;
       column-gap: 0.7cqw; row-gap: 0.45cqw; width: max-content; max-width: 100%;
@@ -72,7 +80,7 @@
           <div class="spend" id="spend" hidden>
             <section class="block">
               <h3>积分抵扣</h3>
-              <p>用户购买指定商品时，可选择使用积分抵扣支付金额，您可以自定义积分抵扣金额的比例</p>
+              <p class="deduct-line"><span>用户购买指定商品时，可选择使用积分抵扣支付金额，您可以自定义积分抵扣金额的比例</span><span class="example"><button type="button">查看示例</button><img class="example-pop" src="./assets/points-example-card.png" width="450" height="376" alt="支付时可选择积分抵扣"></span></p>
             </section>
             <section class="block">
               <h3>积分抵现设置</h3>
