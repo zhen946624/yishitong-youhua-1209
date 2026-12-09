@@ -81,12 +81,14 @@
             <span>医事通后台</span>
           </summary>
           <a href="#mall-stats" aria-controls="mall-stats">商城统计</a>
+          <a href="#points" aria-controls="points">积分管理</a>
         </details>
       </nav>
     </aside>
     <main class="directory-content" aria-label="原型页面">
       <iframe id="marketing" title="营销页" data-source="./marketing.html?v=18" hidden></iframe>
       <iframe id="mall-stats" title="商城统计" data-source="./mall-stats.html?v=9" hidden></iframe>
+      <iframe id="points" title="积分管理" data-source="./points.html?v=1" hidden></iframe>
     </main>
     <aside class="prototype-notes" id="prototype-notes" aria-label="交互说明">
       <header class="prototype-notes-header">
@@ -129,6 +131,23 @@
             <ul>
               <li>按用户在医事通内的消费金额排序。消费金额后有排序图标，默认由高到低，点击后改为由低到高。</li>
               <li>可选择今日、本周、本月、本年或自定义时间查看，并看到课程、饮片、其它分类金额。</li>
+            </ul>
+          </section>
+        </div>
+        <div data-notes="points" hidden>
+          <p class="prototype-notes-page">医事通后台 · 积分管理</p>
+          <section>
+            <h3>积分发放</h3>
+            <ul>
+              <li>默认显示积分发放，包含购买商品、签到、邀请好友、分享、观看视频的发放规则。</li>
+            </ul>
+          </section>
+          <section>
+            <h3>积分消费</h3>
+            <ul>
+              <li>在「积分发放」后面新增「积分消费」。</li>
+              <li>积分抵扣：用户购买指定商品时，可选择使用积分抵扣支付金额，并可自定义积分抵扣金额的比例。</li>
+              <li>积分抵现设置：1元等于多少积分，默认 10。积分设置必须大于等于 1，建议 1元等于 100 个积分。</li>
             </ul>
           </section>
         </div>
