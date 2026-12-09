@@ -29,10 +29,32 @@
     .spend-line { left: 15.25%; width: 3.27%; background: #409eff; }
     .grant-line[hidden], .spend-line[hidden], .spend[hidden] { display: none; }
     .spend {
-      left: 0; top: 8.82%; width: 100%; height: 57.9%; background: #fff; z-index: 2;
+      left: 0; top: 8.82%; width: 100%; height: 57.9%; box-sizing: border-box;
+      padding: 1.7cqw 2.8cqw 2cqw; background: #fff; z-index: 2; overflow: auto;
     }
-    .spend .deduct { position: absolute; left: 1.75cqw; top: 0.93cqw; width: 34.23cqw; height: auto; }
-    .spend .redeem { position: absolute; left: 1.23cqw; top: 8.05cqw; width: 44.04cqw; height: auto; }
+    .block + .block { margin-top: 2.1cqw; }
+    .block h3 {
+      display: flex; align-items: center; gap: 0.5cqw; margin: 0 0 0.75cqw;
+      color: #303133; font-size: 0.94cqw; font-weight: 600; line-height: 1.4;
+    }
+    .block h3:before { content: ""; width: 0.18cqw; height: 0.94cqw; border-radius: 1px; background: #409eff; }
+    .block p { margin: 0; padding-left: 0.68cqw; color: #909399; font-size: 0.76cqw; line-height: 1.8; }
+    .form {
+      display: grid; grid-template-columns: auto auto 16cqw; align-items: center;
+      column-gap: 0.7cqw; row-gap: 0.45cqw; width: max-content; max-width: 100%;
+      margin-top: 1.05cqw; padding-left: 0.68cqw; color: #606266; font-size: 0.82cqw;
+    }
+    .form .muted { color: #606266; }
+    .form input {
+      width: 16cqw; height: 1.95cqw; box-sizing: border-box; border: 1px solid #dcdfe6;
+      border-radius: 4px; padding: 0 0.7cqw; color: #606266; font: inherit; font-size: 0.82cqw; background: #fff;
+    }
+    .form .tip { grid-column: 2 / 4; margin: 0; padding: 0; color: #909399; font-size: 0.72cqw; line-height: 1.7; }
+    .form .actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; margin-top: 0.85cqw; }
+    .form button {
+      border: 0; border-radius: 4px; background: #409eff; color: #fff; font: inherit;
+      font-size: 0.82cqw; line-height: 1; padding: 0.5cqw 1.15cqw; cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -48,8 +70,20 @@
           <div class="grant-line" id="grant-line" hidden></div>
           <div class="spend-line" id="spend-line" hidden></div>
           <div class="spend" id="spend" hidden>
-            <img class="deduct" src="./assets/points-deduct.png" width="586" height="102" alt="积分抵扣">
-            <img class="redeem" src="./assets/points-redeem.png" width="754" height="194" alt="积分抵现设置">
+            <section class="block">
+              <h3>积分抵扣</h3>
+              <p>用户购买指定商品时，可选择使用积分抵扣支付金额，您可以自定义积分抵扣金额的比例</p>
+            </section>
+            <section class="block">
+              <h3>积分抵现设置</h3>
+              <div class="form">
+                <span>积分抵现值：</span>
+                <span class="muted">1元等于多少积分</span>
+                <input type="text" value="10" aria-label="1元等于多少积分">
+                <p class="tip">积分设置必须大于等于1，建议1元=100个积分</p>
+                <div class="actions"><button type="button">确定</button></div>
+              </div>
+            </section>
           </div>
         </div>
       </div>
