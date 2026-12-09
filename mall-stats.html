@@ -101,6 +101,13 @@
     .consume th { text-align: left; color: #909399; font-weight: 500; padding: 10px 8px; background: #fafafa; border-bottom: 1px solid #ebeef5; }
     .consume td { padding: 12px 8px; color: #606266; border-bottom: 1px solid #ebeef5; }
     .consume .num { text-align: right; }
+    .sort-btn { display: inline-flex; align-items: center; justify-content: flex-end; width: 100%; gap: 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+    .carets { display: inline-flex; flex-direction: column; gap: 2px; }
+    .carets i { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+    .carets i:first-child { border-bottom: 5px solid #c0c4cc; }
+    .carets i:last-child { border-top: 5px solid #c0c4cc; }
+    .sort-btn.is-desc .carets i:last-child { border-top-color: #3b8cff; }
+    .sort-btn.is-asc .carets i:first-child { border-bottom-color: #3b8cff; }
   </style>
 </head>
 <body>
@@ -157,7 +164,12 @@
               <tr>
                 <th>排名</th>
                 <th>用户</th>
-                <th class="num">消费金额</th>
+                <th class="num">
+                  <button type="button" class="sort-btn is-desc" id="consume-sort" aria-label="消费金额，当前由高到低">
+                    消费金额
+                    <span class="carets" aria-hidden="true"><i></i><i></i></span>
+                  </button>
+                </th>
                 <th class="num">课程</th>
                 <th class="num">饮片</th>
                 <th class="num">其它</th>
@@ -264,7 +276,11 @@
     const consumeBody = document.getElementById("consume-body");
     const consumeRange = document.getElementById("consume-range");
     const money = (value) => "￥" + Number(value).toLocaleString("zh-CN");
+    const consumeSort = document.getElementById("consume-sort");
+    let consumeDesc = true;
+    let consumeSpan = null;
     function renderConsume(start, end) {
+      consumeSpan = [start, end];
       const yearStart = new Date(start.getFullYear(), 0, 1);
       const today = dayStart(new Date());
       const ratio = dayCount(start, end) / dayCount(yearStart, today);
@@ -273,9 +289,16 @@
         const sliceAmount = Math.round(slice * ratio);
         const otherAmount = Math.round(other * ratio);
         return [name, courseAmount + sliceAmount + otherAmount, courseAmount, sliceAmount, otherAmount];
-      }).sort((left, right) => right[1] - left[1]);
+      }).sort((left, right) => consumeDesc ? right[1] - left[1] : left[1] - right[1]);
       consumeBody.innerHTML = rows.map((row, index) => `<tr><td>${index + 1}</td><td>${row[0]}</td><td class="num">${money(row[1])}</td><td class="num">${money(row[2])}</td><td class="num">${money(row[3])}</td><td class="num">${money(row[4])}</td></tr>`).join("");
     }
+    consumeSort.addEventListener("click", () => {
+      consumeDesc = !consumeDesc;
+      consumeSort.classList.toggle("is-desc", consumeDesc);
+      consumeSort.classList.toggle("is-asc", !consumeDesc);
+      consumeSort.setAttribute("aria-label", consumeDesc ? "消费金额，当前由高到低" : "消费金额，当前由低到高");
+      if (consumeSpan) renderConsume(consumeSpan[0], consumeSpan[1]);
+    });
     document.getElementById("consume-scope").addEventListener("click", (event) => {
       const choice = event.target.closest("button");
       if (!choice) return;
