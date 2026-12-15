@@ -10,8 +10,39 @@
     .sidebar img { display: block; width: 100%; height: auto; }
     .main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #f6f6f6; }
     .header { flex: none; background: #fff; }
-    .header img, .scroll img { display: block; width: 100%; height: auto; }
+    .header img, .shot img { display: block; width: 100%; height: auto; }
     .scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; }
+    .shot { position: relative; container-type: inline-size; }
+    .point-plate, .point-row {
+      position: absolute; z-index: 2; font-family: Microsoft YaHei, PingFang SC, Arial, sans-serif;
+    }
+    .point-plate { left: 5.8%; top: 57.7%; width: 34%; height: 5.2%; background: #fff; }
+    .point-row {
+      left: 6.9%; top: 58.47%; height: 3.71%; display: flex; align-items: center; gap: 0.55cqw;
+      color: #606266; font-size: 0.82cqw; white-space: nowrap;
+    }
+    .switch {
+      position: relative; width: 2.34cqw; height: 1.17cqw; flex: none; border: 0; border-radius: 1cqw;
+      background: #dcdfe6; cursor: pointer; padding: 0;
+    }
+    .switch:before {
+      content: ""; position: absolute; top: 0.12cqw; left: 0.12cqw; width: 0.93cqw; height: 0.93cqw;
+      border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .15s ease;
+    }
+    .switch.is-on { background: #409eff; }
+    .switch.is-on:before { left: 1.29cqw; }
+    .point-amount { display: flex; align-items: center; gap: 0.45cqw; }
+    .point-amount[hidden] { display: none; }
+    .point-amount .req { color: #f56c6c; }
+    .point-field { display: flex; width: 17.2cqw; height: 1.87cqw; border: 1px solid #dcdfe6; border-radius: 4px; overflow: hidden; background: #fff; }
+    .point-field input {
+      flex: 1; min-width: 0; border: 0; padding: 0 0.6cqw; color: #606266; font: inherit; font-size: 0.82cqw; background: transparent;
+    }
+    .point-field em {
+      display: flex; align-items: center; padding: 0 0.7cqw; border-left: 1px solid #dcdfe6;
+      background: #f5f7fa; color: #909399; font-style: normal; font-size: 0.76cqw;
+    }
+    .point-amount .hint { color: #909399; font-size: 0.76cqw; }
   </style>
 </head>
 <body>
@@ -20,8 +51,34 @@
     <div class="main">
       <div class="header"><img src="./assets/example-header.png" width="1712" height="86" alt="首页、控制台、回馈仲圣文化商品"></div>
       <div class="scroll">
-        <img src="./assets/example-content.png" width="1712" height="862" alt="价格库存">
+        <div class="shot">
+          <img src="./assets/example-content.png" width="1712" height="862" alt="价格库存">
+          <div class="point-plate"></div>
+          <div class="point-row">
+            <span>是否使用积分抵扣</span>
+            <button type="button" class="switch" id="point-switch" aria-pressed="false" aria-label="是否使用积分抵扣"></button>
+            <div class="point-amount" id="point-amount" hidden>
+              <span class="req">*</span>
+              <span>积分可能扣金额</span>
+              <label class="point-field">
+                <input type="text" value="0" inputmode="numeric" aria-label="积分可能扣金额">
+                <em>元</em>
+              </label>
+              <span class="hint">(输入整数)</span>
+            </div>
+          </div>
+        </div>
       </div>
+      <script>
+        const pointSwitch = document.getElementById("point-switch");
+        const pointAmount = document.getElementById("point-amount");
+        pointSwitch.addEventListener("click", () => {
+          const on = pointSwitch.getAttribute("aria-pressed") !== "true";
+          pointSwitch.setAttribute("aria-pressed", String(on));
+          pointSwitch.classList.toggle("is-on", on);
+          pointAmount.hidden = !on;
+        });
+      </script>
     </div>
   </div>
 </body>
